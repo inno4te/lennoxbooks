@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lennox M. Browne — Author | Diplomat | Veteran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0D0D0D;
+      --charcoal: #1A1A1A;
+      --orange: #E8621A;
+      --orange-dark: #C4521200;
+      --orange-muted: #C4832A;
+      --ivory: #F5F0E8;
+      --white: #FFFFFF;
+      --gray: #6B6B6B;
+      --light-gray: #E8E4DC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,98,26,0.15);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      opacity: 1 !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: #d05818; color: var(--white) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ivory); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0D0D0D 55%, #1a0e08 100%);
+    }
+    /* Diagonal slash signature element */
+    .hero-slash {
+      position: absolute;
+      top: -10%;
+      right: 35%;
+      width: 3px;
+      height: 130%;
+      background: linear-gradient(to bottom, transparent, var(--orange) 30%, var(--orange-muted) 70%, transparent);
+      transform: rotate(12deg);
+      opacity: 0.35;
+    }
+    .hero-slash-2 {
+      position: absolute;
+      top: -10%;
+      right: 33%;
+      width: 1px;
+      height: 130%;
+      background: linear-gradient(to bottom, transparent, var(--orange) 30%, transparent);
+      transform: rotate(12deg);
+      opacity: 0.18;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 4rem 3rem 4rem 6rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--orange);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    h1 .name-last {
+      color: var(--orange);
+      display: block;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      color: var(--ivory);
+      opacity: 0.75;
+      margin: 1.5rem 0 2.5rem;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .hero-roles {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(232,98,26,0.4);
+      color: var(--orange);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #d05818; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      padding: 1rem 2.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(245,240,232,0.35);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    .hero-image-side {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      left: 6rem;
+      z-index: 3;
+      display: flex;
+      gap: 3rem;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.6;
+    }
+
+    /* Decorative hero right side */
+    .hero-visual {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-visual-inner {
+      width: 340px;
+      height: 460px;
+      position: relative;
+    }
+    .hero-book-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hbs-card {
+      position: absolute;
+      width: 200px;
+      height: 280px;
+      border-radius: 3px;
+      background: var(--charcoal);
+      border: 1px solid rgba(232,98,26,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .hbs-card:nth-child(1) { transform: rotate(-8deg) translate(-40px, 20px); background: #1f1208; border-color: rgba(196,131,42,0.3); }
+    .hbs-card:nth-child(2) { transform: rotate(-3deg) translate(-10px, 5px); background: #1a1a1a; }
+    .hbs-card:nth-child(3) { transform: rotate(4deg) translate(20px, -10px); background: #0f1a0f; border-color: rgba(232,98,26,0.3); }
+    .hbs-center-text {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hbs-center-text p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ivory);
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+    .hbs-count {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--orange);
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 6rem; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--orange);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-quote-block {
+      border-left: 3px solid var(--orange);
+      padding: 2rem 2.5rem;
+      background: rgba(232,98,26,0.05);
+    }
+    .about-quote-block blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: var(--ivory);
+      opacity: 0.9;
+    }
+    .about-timeline {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--orange);
+      padding-top: 0.1rem;
+    }
+    .timeline-text {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ivory);
+      opacity: 0.8;
+      border-left: 1px solid rgba(232,98,26,0.25);
+      padding-left: 1.5rem;
+    }
+    .about-body p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--ivory);
+      opacity: 0.82;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── BOOKS ── */
+    #books {
+      background: var(--black);
+    }
+    .books-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .book-card {
+      position: relative;
+      cursor: pointer;
+      group: true;
+    }
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .book-card:hover .book-cover { transform: translateY(-8px); }
+    .book-cover-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.5rem 1rem;
+      position: relative;
+    }
+    .book-cover-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--charcoal) 0%, #0d0d0d 100%);
+    }
+    /* Featured new book */
+    .book-cover.featured {
+      border-color: rgba(232,98,26,0.5);
+      box-shadow: 0 0 40px rgba(232,98,26,0.12);
+    }
+    .new-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+      z-index: 2;
+    }
+    .book-spine-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+    .book-cover-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      width: 100%;
+    }
+    .book-cover-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.07;
+      position: absolute;
+      top: 0.5rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: var(--white);
+    }
+    .book-cover-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+    .book-title-on-cover {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+    .book-info { padding: 1rem 0 0; }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+    }
+    .book-units {
+      font-size: 0.72rem;
+      color: var(--orange);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SPEAKING ── */
+    #speaking {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .speaking-topics {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .topic-item:hover {
+      border-color: rgba(232,98,26,0.35);
+      background: rgba(232,98,26,0.04);
+    }
+    .topic-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .topic-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .topic-item p {
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: var(--ivory);
+      opacity: 0.65;
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-wrap {
+      background: rgba(13,13,13,0.7);
+      border: 1px solid rgba(232,98,26,0.15);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--ivory);
+      opacity: 0.6;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+    .form-group select option { background: var(--charcoal); }
+    .form-group textarea { min-height: 120px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 1.1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: #d05818; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-msg {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .form-msg.success { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+    .form-msg.error { background: rgba(232,98,26,0.1); border: 1px solid rgba(232,98,26,0.3); color: var(--orange); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      padding: 4rem 6rem 2.5rem;
+      border-top: 1px solid rgba(232,98,26,0.1);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-brand h3 span { color: var(--orange); }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--ivory);
+      opacity: 0.5;
+      max-width: 340px;
+    }
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: var(--ivory);
+      opacity: 0.55;
+      text-decoration: none;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .footer-col ul a:hover { opacity: 1; color: var(--orange); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--ivory);
+      opacity: 0.35;
+    }
+    .footer-bottom a {
+      color: var(--orange);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .footer-bottom a:hover { opacity: 1; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--black); align-items: center; justify-content: center; gap: 2rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.1rem; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; min-height: auto; }
+      .hero-content { padding: 2rem 0; }
+      .hero-image-side { display: none; }
+      .hero-stats { position: static; margin-top: 2.5rem; justify-content: flex-start; }
+      section { padding: 4rem 1.5rem; }
+      #about, #speaking { grid-template-columns: 1fr; gap: 3rem; }
+      .books-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.25rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { padding: 3rem 1.5rem 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Lennox <span>M. Browne</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#speaking" class="nav-cta">Book Lennox</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-slash-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Author · Diplomat · Veteran</div>
+    <h1>Lennox<span class="name-last">M. Browne</span></h1>
+    <p class="hero-tagline">Writing from the crossroads of history, diaspora, and lived service — across continents and across generations.</p>
+    <div class="hero-roles">
+      <span class="role-tag">U.S. Foreign Service Officer</span>
+      <span class="role-tag">24 Yrs Military Service</span>
+      <span class="role-tag">14 Books Published</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#books" class="btn-primary">Explore the Books</a>
+      <a href="#speaking" class="btn-outline">Book a Speaking Engagement</a>
+    </div>
+  </div>
+
+  <div class="hero-image-side">
+    <div class="hero-visual">
+      <div class="hero-book-stack">
+        <div class="hbs-card"></div>
+        <div class="hbs-card"></div>
+        <div class="hbs-card"></div>
+      </div>
+      <div class="hbs-center-text">
+        <p>Works that span<br>history, identity &amp; power</p>
+        <span class="hbs-count">14</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-number">24+</span>
+      <span class="stat-label">Years Serving</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">14</span>
+      <span class="stat-label">Books Published</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">70+</span>
+      <span class="stat-label">Units Sold</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-quote-block">
+      <blockquote>"Service is not a job but a commitment — to something larger than self-interest, to the institutions that hold a society together, and to the people who depend on them."</blockquote>
+    </div>
+    <div class="about-timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">Antigua</span>
+        <p class="timeline-text">Raised in the villages of Piggotts and New Winthropes — shaped by community life, collective responsibility, and the memory of the African diaspora.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">18 yrs</span>
+        <p class="timeline-text">Left his island home to serve in the United States military — beginning three decades of service across continents.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">24 yrs</span>
+        <p class="timeline-text">Honorable military service. Led with integrity, accountability, and steadiness earned under genuine pressure.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">Today</span>
+        <p class="timeline-text">U.S. Foreign Service Officer — representing the nation abroad with cultural fluency, historical awareness, and diplomatic rigor.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="section-eyebrow">About Lennox</div>
+    <h2 class="section-title">A Life Shaped by Service, Story &amp; the Diaspora</h2>
+    <p>Lennox M. Browne was raised in the villages of Piggotts and New Winthropes in Antigua, where community life, collective responsibility, and the memory of the African diaspora shaped his earliest understanding of what it means to belong to something larger than oneself.</p>
+    <p>At eighteen, he left his island home to serve in the United States military — beginning a journey that would span three decades and carry him across continents. Over twenty-four years of honorable military service, Lennox led with integrity, accountability, and a steadiness earned under genuine pressure.</p>
+    <p>When he transitioned to the corporate world, he brought those same values with him. And when the calling of public service reasserted itself, he answered it again. Today, Lennox M. Browne serves the United States as a Foreign Service Officer — representing the nation abroad with the cultural fluency, historical awareness, and diplomatic rigor that his life's path has given him.</p>
+    <p>His books are an extension of that mission: reclaiming forgotten histories, amplifying silenced voices, and building intellectual bridges across the Black diaspora and the world.</p>
+    <a href="#books" class="btn-primary" style="margin-top:1rem;">See All 14 Books</a>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="books-header">
+    <div>
+      <div class="section-eyebrow">Published Works</div>
+      <h2 class="section-title">Books by Lennox M. Browne</h2>
+    </div>
+    <p style="max-width:380px;font-size:0.88rem;line-height:1.75;color:var(--ivory);opacity:0.6;">Fourteen works spanning history, diaspora identity, faith, military service, African development, and the enduring spirit of freedom.</p>
+  </div>
+
+  <div class="books-grid" id="books-grid">
+    <!-- Books rendered by JS -->
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking">
+  <div class="speaking-left">
+    <div class="section-eyebrow">Speaking &amp; Bookings</div>
+    <h2 class="section-title">Invite Lennox to Speak</h2>
+    <p style="font-size:0.9rem;line-height:1.8;color:var(--ivory);opacity:0.72;margin-bottom:0.5rem;">Drawing on a life of military service, diplomacy, and scholarship, Lennox brings a grounded, powerful perspective to audiences at universities, conferences, institutions, and community gatherings.</p>
+
+    <div class="speaking-topics">
+      <div class="topic-item">
+        <div class="topic-icon">🌍</div>
+        <div>
+          <h4>The African Diaspora &amp; Identity</h4>
+          <p>Reconnecting with roots, reclaiming erased histories, and understanding the diaspora's global architecture.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-icon">⚖️</div>
+        <div>
+          <h4>Leadership, Service &amp; Integrity</h4>
+          <p>Lessons from 24 years of military service applied to civic life, business, and community leadership.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-icon">🏛️</div>
+        <div>
+          <h4>Diplomacy &amp; Global Black Investment</h4>
+          <p>How diaspora capital and global networks can rebuild Africa — the core of his newest work.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-icon">✊</div>
+        <div>
+          <h4>Faith, Resistance &amp; Freedom</h4>
+          <p>The spiritual and political legacy of Black resistance from the Maroons to the modern freedom movement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="speaking-right">
+    <div class="contact-form-wrap">
+      <h3 class="form-title">Get in Touch</h3>
+      <p class="form-subtitle">Fill in the form below to inquire about speaking engagements, media interviews, or general contact.</p>
+
+      <form id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="first_name" required placeholder="Jane" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="last_name" required placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" required placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Organization / Institution</label>
+          <input type="text" name="organization" placeholder="University, Company, NGO..." />
+        </div>
+        <div class="form-group">
+          <label>Type of Inquiry *</label>
+          <select name="inquiry_type" required>
+            <option value="" disabled selected>Select one...</option>
+            <option value="Speaking Engagement">Speaking Engagement</option>
+            <option value="Book Signing / Reading">Book Signing / Reading</option>
+            <option value="Media / Interview">Media / Interview</option>
+            <option value="Podcast / Panel">Podcast / Panel</option>
+            <option value="Academic / Research">Academic / Research</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Event Date (if applicable)</label>
+          <input type="date" name="event_date" />
+        </div>
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea name="message" required placeholder="Tell Lennox about your event, topic, and any relevant details..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">Send Message</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Lennox <span>M. Browne</span></h3>
+      <p>Author, U.S. Foreign Service Officer, and military veteran writing at the intersection of history, diaspora, faith, and power. Born in Antigua. Serving the world.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#speaking">Speaking</a></li>
+        <li><a href="#speaking">Book Lennox</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Featured Books</h4>
+      <ul>
+        <li><a href="#books">Diaspora Capital</a></li>
+        <li><a href="#books">Indian Ocean Slave Trade</a></li>
+        <li><a href="#books">Unbreakable Wadadli Spirit</a></li>
+        <li><a href="#books">Emancipate Your Mind</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Lennox M. Browne. All rights reserved.</p>
+    <p>Contact: <a href="mailto:jahnal68@gmail.com">jahnal68@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // ── MOBILE NAV ──
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+  });
+
+  // ── BOOKS DATA ──
+  const books = [
+    {
+      title: "Diaspora Capital: Rebuilding Africa Through Global Black Investment Networks",
+      units: null,
+      color: "#E8621A",
+      icon: "🌍",
+      new: true
+    },
+    {
+      title: "The Forgotten History of the Indian Ocean Slave Trade",
+      units: 10,
+      color: "#8B4513",
+      icon: "⛓️"
+    },
+    {
+      title: "Unbreakable Wadadli Spirit: From Village Kid to U.S. Diplomat",
+      units: 8,
+      color: "#1B4B6B",
+      icon: "🌊"
+    },
+    {
+      title: "Black Faith, White Walls: A Historical Reckoning",
+      units: 8,
+      color: "#2C2C2C",
+      icon: "✝️"
+    },
+    {
+      title: "Emancipate Your Mind: Awaken The Power Within",
+      units: 7,
+      color: "#6B3200",
+      icon: "🔥"
+    },
+    {
+      title: "Hijacked: Faith and Morality as Instruments of Power",
+      units: 7,
+      color: "#1A1A2E",
+      icon: "⚖️"
+    },
+    {
+      title: "We Are Still Maroon: The Spirit of Freedom Across the Americas",
+      units: 6,
+      color: "#8B0000",
+      icon: "✊"
+    },
+    {
+      title: "Divided Origins: Africa, the Diaspora, and the Architecture of Identity",
+      units: 5,
+      color: "#2D4A22",
+      icon: "🗺️"
+    },
+    {
+      title: "Queens of Valor: Unveiling the Hidden Legacies of Seven Remarkable African Women",
+      units: 4,
+      color: "#5C2B6B",
+      icon: "👑"
+    },
+    {
+      title: "Unlocking Africa's Potential: Transforming Africa's Infrastructure",
+      units: 4,
+      color: "#1A3A1A",
+      icon: "🏗️"
+    },
+    {
+      title: "The Destruction of Black Towns in America: Erased",
+      units: 4,
+      color: "#3B0000",
+      icon: "🏘️"
+    },
+    {
+      title: "Reclaiming Roots: Resilience and Identity in the Journey of Descendants",
+      units: 3,
+      color: "#1A2B3C",
+      icon: "🌱"
+    },
+    {
+      title: "Prince Klass: The African Roots and Revolutionary Legacy Shaping Antigua",
+      units: 2,
+      color: "#2B1A00",
+      icon: "⚔️"
+    },
+    {
+      title: "Shadows of Service: Navigating Depression, PTSD",
+      units: 1,
+      color: "#0D1B2A",
+      icon: "🎖️"
+    }
+  ];
+
+  function renderBooks() {
+    const grid = document.getElementById('books-grid');
+    grid.innerHTML = books.map((b, i) => `
+      <div class="book-card">
+        <div class="book-cover ${b.new ? 'featured' : ''}">
+          ${b.new ? '<span class="new-badge">New Release</span>' : ''}
+          <div class="book-cover-inner">
+            <div class="book-cover-bg" style="background: linear-gradient(180deg, ${b.color}cc 0%, #0d0d0d 100%);"></div>
+            <div class="book-spine-accent" style="background: ${b.color};"></div>
+            <div class="book-cover-number">${i + 1}</div>
+            <div class="book-cover-text">
+              <div class="book-cover-icon">${b.icon}</div>
+              <div class="book-title-on-cover">${b.title}</div>
+            </div>
+          </div>
+        </div>
+        <div class="book-info">
+          <div class="book-title">${b.title}</div>
+          ${b.units ? `<div class="book-units">${b.units} units sold</div>` : '<div class="book-units" style="color:var(--orange)">★ Newest Release</div>'}
+        </div>
+      </div>
+    `).join('');
+  }
+  renderBooks();
+
+  // ── EMAILJS FORM ──
+  // Initialize EmailJS — user needs to add their public key
+  // emailjs.init("YOUR_PUBLIC_KEY");
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const msg = document.getElementById('form-msg');
+    const form = document.getElementById('contact-form');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    msg.style.display = 'none';
+
+    const data = new FormData(form);
+    const fields = Object.fromEntries(data.entries());
+
+    // Build email body
+    const body = `
+New inquiry from the Lennox M. Browne website:
+
+Name: ${fields.first_name} ${fields.last_name}
+Email: ${fields.email}
+Phone: ${fields.phone || 'Not provided'}
+Organization: ${fields.organization || 'Not provided'}
+Inquiry Type: ${fields.inquiry_type}
+Event Date: ${fields.event_date || 'Not specified'}
+
+Message:
+${fields.message}
+    `.trim();
+
+    // Try EmailJS if configured, otherwise use mailto fallback
+    try {
+      if (typeof emailjs !== 'undefined' && window.EMAILJS_PUBLIC_KEY && window.EMAILJS_SERVICE_ID && window.EMAILJS_TEMPLATE_ID) {
+        await emailjs.send(window.EMAILJS_SERVICE_ID, window.EMAILJS_TEMPLATE_ID, {
+          from_name: `${fields.first_name} ${fields.last_name}`,
+          from_email: fields.email,
+          phone: fields.phone || 'Not provided',
+          organization: fields.organization || 'Not provided',
+          inquiry_type: fields.inquiry_type,
+          event_date: fields.event_date || 'Not specified',
+          message: fields.message,
+          to_email: 'jahnal68@gmail.com'
+        }, window.EMAILJS_PUBLIC_KEY);
+        showSuccess(form, msg, btn);
+      } else {
+        // Fallback: open mail client
+        const subject = encodeURIComponent(`[LennoxBrowne.com] ${fields.inquiry_type} - ${fields.first_name} ${fields.last_name}`);
+        const bodyEncoded = encodeURIComponent(body);
+        window.location.href = `mailto:jahnal68@gmail.com?subject=${subject}&body=${bodyEncoded}`;
+        showSuccess(form, msg, btn);
+      }
+    } catch (err) {
+      msg.className = 'form-msg error';
+      msg.textContent = 'Something went wrong. Please email jahnal68@gmail.com directly.';
+      msg.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    }
+  }
+
+  function showSuccess(form, msg, btn) {
+    form.reset();
+    msg.className = 'form-msg success';
+    msg.textContent = '✓ Your message has been sent. Lennox will be in touch soon.';
+    msg.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  }
+</script>
+
+<!--
+  ============================================================
+  EMAILJS SETUP (to enable direct email sending):
+
+  1. Go to https://www.emailjs.com and create a free account
+  2. Create a service connected to the Gmail: jahnal68@gmail.com
+  3. Create an email template with variables:
+     {{from_name}}, {{from_email}}, {{message}}, {{inquiry_type}}, etc.
+  4. Get your Public Key, Service ID, and Template ID
+  5. Add this before </body>:
+
+  <script>
+    window.EMAILJS_PUBLIC_KEY  = "your_public_key";
+    window.EMAILJS_SERVICE_ID  = "your_service_id";
+    window.EMAILJS_TEMPLATE_ID = "your_template_id";
+  </script>
+
+  Without setup, the form falls back to opening the user's
+  email client pre-filled with all the contact details.
+  ============================================================
+-->
+
+</body>
+</html>
