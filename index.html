@@ -504,11 +504,22 @@
       line-height: 1.4;
       margin-bottom: 0.4rem;
     }
-    .book-units {
+    .btn-order-now {
+      display: inline-block;
       font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--orange);
-      font-weight: 500;
-      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: 1px solid rgba(232,98,26,0.4);
+      padding: 0.45rem 1rem;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-order-now:hover {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
     }
 
     /* ── SPEAKING ── */
@@ -788,10 +799,7 @@
       <span class="stat-number">14</span>
       <span class="stat-label">Books Published</span>
     </div>
-    <div class="stat">
-      <span class="stat-number">70+</span>
-      <span class="stat-label">Units Sold</span>
-    </div>
+
   </div>
 </section>
 
@@ -986,86 +994,72 @@
   const books = [
     {
       title: "Diaspora Capital: Rebuilding Africa Through Global Black Investment Networks",
-      units: null,
       color: "#E8621A",
       icon: "🌍",
       new: true
     },
     {
       title: "The Forgotten History of the Indian Ocean Slave Trade",
-      units: 10,
       color: "#8B4513",
       icon: "⛓️"
     },
     {
       title: "Unbreakable Wadadli Spirit: From Village Kid to U.S. Diplomat",
-      units: 8,
       color: "#1B4B6B",
       icon: "🌊"
     },
     {
       title: "Black Faith, White Walls: A Historical Reckoning",
-      units: 8,
       color: "#2C2C2C",
       icon: "✝️"
     },
     {
       title: "Emancipate Your Mind: Awaken The Power Within",
-      units: 7,
       color: "#6B3200",
       icon: "🔥"
     },
     {
       title: "Hijacked: Faith and Morality as Instruments of Power",
-      units: 7,
       color: "#1A1A2E",
       icon: "⚖️"
     },
     {
       title: "We Are Still Maroon: The Spirit of Freedom Across the Americas",
-      units: 6,
       color: "#8B0000",
       icon: "✊"
     },
     {
       title: "Divided Origins: Africa, the Diaspora, and the Architecture of Identity",
-      units: 5,
       color: "#2D4A22",
       icon: "🗺️"
     },
     {
       title: "Queens of Valor: Unveiling the Hidden Legacies of Seven Remarkable African Women",
-      units: 4,
       color: "#5C2B6B",
       icon: "👑"
     },
     {
       title: "Unlocking Africa's Potential: Transforming Africa's Infrastructure",
-      units: 4,
       color: "#1A3A1A",
       icon: "🏗️"
     },
     {
       title: "The Destruction of Black Towns in America: Erased",
-      units: 4,
       color: "#3B0000",
       icon: "🏘️"
     },
     {
       title: "Reclaiming Roots: Resilience and Identity in the Journey of Descendants",
-      units: 3,
       color: "#1A2B3C",
       icon: "🌱"
     },
     {
       title: "Prince Klass: The African Roots and Revolutionary Legacy Shaping Antigua",
-      units: 2,
       color: "#2B1A00",
       icon: "⚔️"
     },
     {
       title: "Shadows of Service: Navigating Depression, PTSD",
-      units: 1,
       color: "#0D1B2A",
       icon: "🎖️"
     }
@@ -1089,7 +1083,8 @@
         </div>
         <div class="book-info">
           <div class="book-title">${b.title}</div>
-          ${b.units ? `<div class="book-units">${b.units} units sold</div>` : '<div class="book-units" style="color:var(--orange)">★ Newest Release</div>'}
+          ${b.new ? '<div class="book-units" style="color:var(--orange);margin-bottom:0.6rem;">★ Newest Release</div>' : '<div style="margin-bottom:0.6rem;"></div>'}
+          <a href="https://www.amazon.com/stores/author/B0GD8L4GLN/allbooks?_encoding=UTF8&ref_=aufs_ap_ahdr_dsk_ab&pd_rd_w=a4do6&content-id=amzn1.sym.7e190e19-9f6f-4df8-807a-5a7608594741&pf_rd_p=7e190e19-9f6f-4df8-807a-5a7608594741&pf_rd_r=133-5448514-2675315&pd_rd_wg=EPXeR&pd_rd_r=cec7d29a-4cf3-464d-9cf2-a9449c0e49ad&ccs_id=f8722187-c2ae-4264-b630-85da9a8a7182" target="_blank" rel="noopener noreferrer" class="btn-order-now">Order Now</a>
         </div>
       </div>
     `).join('');
